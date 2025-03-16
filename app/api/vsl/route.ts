@@ -1,5 +1,4 @@
-// @ts-expect-error problem with modules
-import ytdl from "ytdl-core";
+import ytdl from "@distube/ytdl";
 
 const VIDEO_ID = "e8W4E8LjBbU";
 export async function GET() {
