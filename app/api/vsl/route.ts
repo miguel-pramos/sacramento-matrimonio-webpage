@@ -1,3 +1,4 @@
+// @ts-expect-error problem with modules
 import ytdl from "ytdl-core";
 
 const VIDEO_ID = "e8W4E8LjBbU";
