@@ -21,7 +21,7 @@ export default function Player() {
 				}}
 				className='aspect-video lg:w-1/2 mx-auto shadow-xl rounded-lg translate-y-6'
 				ref={videoRef}
-				src='/api/vsl'
+				src='https://nulidade-matrimonial-data.s3.sa-east-1.amazonaws.com/VSL.mp4'
 			/>
 			{isPaused && (
 				<div

@@ -45,7 +45,7 @@ export default function Home() {
 							<FaWhatsapp size='1.6rem' />
 							Whatsapp
 						</Link>
-						<Link className={buttonsClass} href={'/nulidade-matrimonial'}>
+						<Link className={buttonsClass} href={'/nulidade'}>
 							<FaHeartBroken size='1.6rem' />
 							Nulidade de matrimônio
 						</Link>
