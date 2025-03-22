@@ -2,6 +2,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 
 import { Metadata } from 'next';
+import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google';
 
 const geistSans = localFont({
 	src: './static/fonts/GeistVF.woff',
@@ -25,6 +26,8 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='pt-br'>
+			<GoogleAnalytics gaId='G-019FT8NHWS'/>
+			<GoogleTagManager gtmId='GTM-5NDR4M7F'/>
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
 				{children}
 			</body>

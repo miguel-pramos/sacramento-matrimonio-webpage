@@ -10,7 +10,7 @@ import Logo from './static/logo.png';
 
 export const metadata: Metadata = {
 	title: 'José Luciano Gabriel',
-	description: 'Links importantes do advogado José Luciano Gabriel'
+	description: 'Links importantes do advogado José Luciano Gabriel',
 };
 
 const buttonsClass =
