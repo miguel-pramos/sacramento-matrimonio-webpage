@@ -27,8 +27,8 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='pt-br'>
-			<GoogleAnalytics gaId={process.env.GA_ID} />
-			<GoogleTagManager gtmId={process.env.GTM_ID} />
+			<GoogleAnalytics gaId={`${process.env.GA_ID}`} />
+			<GoogleTagManager gtmId={'${process.env.GTM_ID}'} />
 			<Script id='fb-pixel' strategy='afterInteractive'>
 				{`
 					!function(f,b,e,v,n,t,s)
