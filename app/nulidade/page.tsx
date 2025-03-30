@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import Logo from '@/app/static/logo.png';
-import Bg from '@/app/static/bg.jpeg';
+import JLG from '@/app/static/jlg.jpg';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Player from './player';
 import { Suspense } from 'react';
@@ -18,8 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function NulidadeMatrimonial() {
-	
-
 	return (
 		<div className='h-screen'>
 			<div className='h-16 border-b-2 flex items-center justify-between px-10'>
@@ -31,7 +29,7 @@ export default function NulidadeMatrimonial() {
 
 			{/** Light bg */}
 			<div className='flex px-10 justify-center lg:h-3/6'>
-				<Suspense fallback="TESTE">
+				<Suspense>
 					<Player />
 				</Suspense>
 			</div>
@@ -52,11 +50,11 @@ export default function NulidadeMatrimonial() {
 						<p className='text-justify md:-mr-12'>
 							O serviço de Declaração de Nulidade Matrimonial está sob a supervisão
 							direta do <strong>Dr. José Luciano Gabriel</strong>, advogado, professor
-							universitário, diácono permanente da Diocese de Governador Valadares e
-							Servidor da Justiça Eclesiástica desde 2014. O Diácono José Luciano
-							ministra aulas e palestras sobre o tema, realiza lives e disponibiliza
-							muita informação gratuita sobre Direito Matrimonial Canônico no perfil
-							do Instagram
+							universitário, diácono permanente da Diocese de Governador Valadares,
+							Servidor da Justiça Eclesiástica desde 2014 e Especialista em Direito
+							Matrimonial Canônico. O Diácono José Luciano ministra aulas e palestras
+							sobre o tema, realiza lives e disponibiliza muita informação gratuita
+							sobre Direito Matrimonial Canônico no perfil do Instagram
 							<Link
 								target='_blank'
 								href={'https://instagram.com/osacramentodomatrimonio'}>
@@ -67,11 +65,11 @@ export default function NulidadeMatrimonial() {
 						</p>
 						<Image
 							alt='Dr. José Luciano Gabriel'
-							src={Bg.src}
+							src={JLG.src}
 							width={0}
 							height={0}
 							sizes='100%'
-							className='rounded-xl m-auto md:m-0 md:relative start-20 w-56 h-auto object-cover '
+							className='rounded-xl m-auto md:m-0 md:relative start-20 w-40 h-auto object-cover '
 						/>
 					</div>
 				</div>
@@ -81,9 +79,13 @@ export default function NulidadeMatrimonial() {
 						Nosso Escritório é especializado em Declaração de Nulidade Matrimonial, com
 						experiencia de mais de doze anos de atuação. Em 2023 desenvolvemos uma
 						plataforma de atendimento <i>online</i> preparada para atender a{' '}
-						<strong>católicos e católicas</strong> de todo o país, oferecendo assessoria
-						canônica, redigindo libelos (petição inicial), orientando sobre documentos e
-						todas as questões relativas ao processo de nulidade matrimonial. Hoje temos
+						<strong> católicos e católicas</strong> de todo o país, oferecendo
+						assessoria canônica, redigindo libelos (petição inicial), orientando sobre
+						documentos e todas as questões relativas ao processo de nulidade
+						matrimonial. Nossa equipe adequa seu processo às exigências do Tribunal
+						Eclesiástico competente para julgar seu processo de Nulidade Matrimonial.
+						Nosso atendimento é 100% personalizado e direcionado à situação particular
+						de cada pessoa. Cada libelo é absolutamente único e exclusivo. Hoje temos
 						clientes nas cinco regiões do Brasil.
 					</p>
 				</div>
@@ -99,8 +101,8 @@ export default function NulidadeMatrimonial() {
 						muitas pessoas sofrem o peso da culpa, da vergonha e da autoexclusão. Só
 						quem passa por isso sabe o quanto esta situação é dolorosa e incômoda. Quem
 						vive uma <i>“segunda união”</i> amarga a tristeza de ter que ficar longe dos
-						sacramentos e, por mais que participe da vida eclesial, vive à sombra do
-						fantasma do casamento antigo que não deu certo.
+						sacramentos e, por mais que participe da Igreja, vive à sombra do fantasma
+						do casamento antigo que não deu certo.
 					</p>
 				</div>
 			</div>
@@ -113,9 +115,9 @@ export default function NulidadeMatrimonial() {
 						</CardHeader>
 						<CardContent>
 							<p>
-								O processo de declaração de nulidade matrimonial é uma{' '}
-								<strong>resposta pastoral da Igreja</strong> a quem traz a marca do
-								casamento fracassado na história de sua vida. E uma mão maternal,
+								O processo de declaração de nulidade matrimonial é uma
+								<strong> resposta pastoral da Igreja</strong> a quem traz a marca do
+								casamento fracassado na história de sua vida. É uma mão maternal,
 								amorosa e acolhedora estendida na direção das pessoas que sonham com
 								a chance de voltar a viver de forma regular e de participar sem
 								reservas da Santa Igreja.
@@ -147,16 +149,15 @@ export default function NulidadeMatrimonial() {
 					<p className='md:w-4/6 text-justify border-2 border-orange-500 p-4 rounded-lg'>
 						O Tribunal Eclesiástico e o processo de nulidade de matrimônio estão em
 						<strong>
-							<em>
-								{' '}
-								plena comunhão com a Doutrina da Igreja Católica Apostólica Romana
-							</em>
-						</strong>{' '}
-						e seguem rigorosamente os fundamentos da Teologia do Sacramento do
-						Matrimônio e as regras do Código de Direito Canônico: Um casamento religioso
-						só é declarado nulo, depois de um sério e rigoroso procedimento, portanto,
-						não se trata de um <em>“jeitinho”</em> e muito menos da aceitação do
-						divórcio.
+							{' '}
+							plena comunhão com a Doutrina da Igreja Católica Apostólica Romana{' '}
+						</strong>
+						e seguem os fundamentos da Teologia do Sacramento do Matrimônio e as regras
+						do Código de Direito Canônico: Um casamento religioso só é declarado nulo
+						depois de um sério e rigoroso procedimento de investigação e estudo,
+						portanto, não se trata de um <i>“jeitinho”</i> e muito menos da aceitação do
+						divórcio, mas de um procedimento oferecido pela própria Igreja às pessoas
+						que vivem a dor de um casamento que não deu certo.
 					</p>
 				</div>
 
