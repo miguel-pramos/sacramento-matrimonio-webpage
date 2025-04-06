@@ -1,16 +1,16 @@
 'use client';
-import { useRef, useState } from 'react';
-import { FaPlay } from 'react-icons/fa6';
+// import { useRef, useState } from 'react';
+// import { FaPlay } from 'react-icons/fa6';
 
 export default function Player() {
-	const videoRef = useRef<HTMLVideoElement | null>(null);
-	const [isPaused, setIsPaused] = useState(true);
+	// const videoRef = useRef<HTMLVideoElement | null>(null);
+	// const [isPaused, setIsPaused] = useState(true);
 
-	function toggleVideo() {
-		if (videoRef.current?.paused) videoRef.current?.play();
-		else videoRef.current?.pause();
-		setIsPaused(() => !isPaused);
-	}
+	// function toggleVideo() {
+	// 	if (videoRef.current?.paused) videoRef.current?.play();
+	// 	else videoRef.current?.pause();
+	// 	setIsPaused(() => !isPaused);
+	// }
 
 	return (
 		<div className='relative'>
@@ -24,13 +24,12 @@ export default function Player() {
 				src='https://nulidade-matrimonial-data.s3.sa-east-1.amazonaws.com/VSL.mp4'
 			/> */}
 			<iframe
-				width='560'
-				height='315'
+				className='aspect-video lg:h-full mx-auto shadow-xl rounded-lg translate-y-6'
 				src='https://www.youtube-nocookie.com/embed/ByGY9Y08kRU?si=zoQNuW0BMmrSrFy_&amp;controls=0'
 				title='YouTube video player'
 				allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
 				referrerPolicy='strict-origin-when-cross-origin'></iframe>
-			{isPaused && (
+			{/* {isPaused && (
 				<div
 					onClick={() => toggleVideo()}
 					className='
@@ -40,7 +39,7 @@ export default function Player() {
 					<p>O vídeo já está pronto! Clique para começar</p>
 					<FaPlay className='self-center text-3xl lg:text-[40pt]' />
 				</div>
-			)}
+			)} */}
 		</div>
 	);
 }
