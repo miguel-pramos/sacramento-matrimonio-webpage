@@ -14,7 +14,7 @@ export default function Player() {
 
 	return (
 		<div className='relative'>
-			<video
+			{/* <video
 				playsInline
 				onClick={() => {
 					toggleVideo();
@@ -22,7 +22,14 @@ export default function Player() {
 				className='aspect-video lg:w-1/2 mx-auto shadow-xl rounded-lg translate-y-6'
 				ref={videoRef}
 				src='https://nulidade-matrimonial-data.s3.sa-east-1.amazonaws.com/VSL.mp4'
-			/>
+			/> */}
+			<iframe
+				width='560'
+				height='315'
+				src='https://www.youtube-nocookie.com/embed/ByGY9Y08kRU?si=zoQNuW0BMmrSrFy_&amp;controls=0'
+				title='YouTube video player'
+				allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+				referrerPolicy='strict-origin-when-cross-origin'></iframe>
 			{isPaused && (
 				<div
 					onClick={() => toggleVideo()}
