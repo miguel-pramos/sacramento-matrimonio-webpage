@@ -1,15 +1,23 @@
 import { Metadata } from 'next';
-import { Button } from '@/components/ui/button';
-import { FaWhatsapp } from 'react-icons/fa6';
-
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+	Carousel,
+	CarouselContent,
+	CarouselItem,
+	CarouselNext,
+	CarouselPrevious,
+} from '@/components/ui/carousel';
+
+import { FaWhatsapp, FaLocationDot } from 'react-icons/fa6';
+
 import Logo from '@/app/static/logo.png';
 import JLG from '@/app/static/jlg.jpg';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import testimonials from '@/app/static/testimonials.json';
 import Player from './player';
-import { Suspense } from 'react';
 
 export const metadata: Metadata = {
 	title: 'Advocacia Especializada em Anulação de Casamento',
@@ -29,9 +37,8 @@ export default function NulidadeMatrimonial() {
 
 			{/** Light bg */}
 			<div className='flex px-10 justify-center lg:h-3/6'>
-				<Suspense>
-					<Player />
-				</Suspense>
+				
+					<Player/>
 			</div>
 
 			{/** Dark bg */}
@@ -110,6 +117,45 @@ export default function NulidadeMatrimonial() {
 					</p>
 				</div>
 			</div>
+
+			{/* Testimonials Section */}
+			<div className='flex items-center justify-center w-full mt-4'>
+				<Carousel opts={{ loop: true }} className='m-auto max-w-2xl'>
+					<CarouselContent>
+						{testimonials.map(({ name, image, location, text }, i) => (
+							<CarouselItem key={i}>
+								<div className='p-4'>
+									<Card className='text-justify'>
+										<CardContent className='flex flex-col items-center justify-center p-6'>
+											<span className='text-lg italic'>{`"${text}"`}</span>
+											<div className='flex gap-4'>
+												{image && (
+													<Image
+														className='rounded-full'
+														alt='Rosto de quem deu o depoimento'
+														src={image}
+														height={60}
+														width={60}
+													/>
+												)}
+												<div className='mt-4'>
+													<p className='font-bold'>{name}</p>
+													<p className='text-sm flex gap-1 items-center text-gray-500'>
+														 {location} <FaLocationDot/>
+													</p>
+												</div>
+											</div>
+										</CardContent>
+									</Card>
+								</div>
+							</CarouselItem>
+						))}
+					</CarouselContent>
+					<CarouselPrevious />
+					<CarouselNext />
+				</Carousel>
+			</div>
+
 			{/** Light bg */}
 			<div className='flex flex-col gap-8 py-12 px-8 lg:px-32'>
 				<div className='flex md:flex-row flex-col gap-4 text-justify'>
