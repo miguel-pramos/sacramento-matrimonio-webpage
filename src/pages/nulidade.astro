@@ -1,0 +1,158 @@
+---
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import WhatsappButton from '../components/WhatsappButton.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+---
+
+<LandingPageLayout
+  title="Advocacia Especializada em Anulação de Casamento"
+  description="Seu caminho para liberdade e comunhão com a Igreja. Saiba mais sobre o processo de declaração de nulidade matrimonial!"
+>
+  <Header showNav={false} />
+
+  <!-- Video Section -->
+  <div class="flex px-10 justify-center py-8">
+    <YouTubeEmbed videoId="ByGY9Y08kRU" title="Nulidade Matrimonial - Apresentação" />
+  </div>
+
+  <!-- Dark Section -->
+  <div class="bg-slate-800 md:px-32 pt-12 lg:pt-24 pb-16 text-slate-100 font-sans flex flex-col gap-8">
+    <div class="flex justify-center">
+      <WhatsappButton />
+    </div>
+
+    <!-- Advogado responsável -->
+    <div class="flex flex-col items-center px-8">
+      <h2 class="text-3xl font-bold mb-4">O advogado responsável</h2>
+      <div class="text-slate-100 border-2 border-orange-500 border-opacity-55 md:w-4/6 rounded-lg p-5 flex flex-col md:flex-row">
+        <p class="text-justify md:-mr-12">
+          O serviço de Declaração de Nulidade Matrimonial está sob a supervisão
+          direta do <strong>Dr. José Luciano Gabriel</strong>, advogado, professor
+          universitário, diácono permanente da Diocese de Governador Valadares,
+          Servidor da Justiça Eclesiástica desde 2014 e Especialista em Direito
+          Matrimonial Canônico. O Diácono José Luciano ministra aulas e palestras
+          sobre o tema, realiza lives e disponibiliza muita informação gratuita
+          sobre Direito Matrimonial Canônico no perfil do Instagram
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://instagram.com/osacramentodomatrimonio"
+            class="font-bold hover:text-orange-400 transition-colors"
+          >
+            @osacramentodomatrimonio
+          </a>, além de redigir ou fazer a revisão dos libelos das pessoas que
+          contratam nossos serviços de assessoria canônica.
+        </p>
+        <img
+          alt="Dr. José Luciano Gabriel"
+          src="/images/jlg.jpg"
+          class="rounded-xl m-auto md:m-0 md:relative start-20 w-40 h-auto object-cover mt-4 md:mt-0"
+          width="160"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <!-- Quem somos -->
+    <div class="flex flex-col items-start px-10">
+      <h2 class="text-3xl font-bold mb-4">Quem somos</h2>
+      <p class="bg-slate-100 text-slate-800 lg:w-2/4 rounded-lg p-5 drop-shadow-md text-justify">
+        Nosso Escritório é especializado em Declaração de Nulidade Matrimonial, com
+        experiencia de mais de doze anos de atuação. Em 2023 desenvolvemos uma
+        plataforma de atendimento <em>online</em> preparada para atender a{' '}
+        <strong>católicos e católicas</strong> de todo o país, oferecendo
+        assessoria canônica, redigindo libelos (petição inicial), orientando sobre
+        documentos e todas as questões relativas ao processo de nulidade
+        matrimonial. Nossa equipe adequa seu processo às exigências do Tribunal
+        Eclesiástico competente para julgar seu processo de Nulidade Matrimonial.
+        Nosso atendimento é 100% personalizado e direcionado à situação particular
+        de cada pessoa. Cada libelo é absolutamente único e exclusivo. Hoje temos
+        clientes nas cinco regiões do Brasil.
+      </p>
+    </div>
+
+    <!-- Porque fazemos -->
+    <div class="flex flex-col items-end px-10">
+      <h2 class="text-3xl font-bold mb-4 text-end">
+        Porque fazemos o que fazemos
+      </h2>
+      <p class="bg-slate-100 text-slate-800 lg:w-2/4 rounded-lg p-5 drop-shadow-md text-justify">
+        Em todo o país há católicas e católicos que carregam por muito tempo (às
+        vezes por longos anos ou até por décadas) a dor de um casamento que não deu
+        certo. Muitas pessoas sequer sabem que existe uma saída para seu sofrimento,
+        ofertada pela própria Igreja. Sem poderem participar da Sagrada Comunhão,
+        muitas pessoas sofrem o peso da culpa, da vergonha e da autoexclusão. Só
+        quem passa por isso sabe o quanto esta situação é dolorosa e incômoda. Quem
+        vive uma <em>"segunda união"</em> amarga a tristeza de ter que ficar longe dos
+        sacramentos e, por mais que participe da Igreja, vive à sombra do fantasma
+        do casamento antigo que não deu certo.
+      </p>
+    </div>
+  </div>
+
+  <!-- Testimonials Section -->
+  <div class="py-12 px-4 bg-slate-50">
+    <h2 class="text-3xl font-bold text-center mb-8 text-slate-800">Depoimentos</h2>
+    <TestimonialCarousel />
+  </div>
+
+  <!-- Info Cards Section -->
+  <div class="flex flex-col gap-8 py-12 px-8 lg:px-32">
+    <div class="flex md:flex-row flex-col gap-4 text-justify">
+      <div class="bg-white rounded-xl shadow-md border border-slate-100 overflow-hidden">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-900 mb-3">O que é a nulidade matrimonial?</h3>
+          <p class="text-slate-700">
+            O processo de declaração de nulidade matrimonial é uma
+            <strong>resposta pastoral da Igreja</strong> a quem traz a marca do
+            casamento fracassado na história de sua vida. É uma mão maternal,
+            amorosa e acolhedora estendida na direção das pessoas que sonham com
+            a chance de voltar a viver de forma regular e de participar sem
+            reservas da Santa Igreja.
+          </p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md border border-slate-100 overflow-hidden">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Como funciona o processo?</h3>
+          <p class="text-slate-700">
+            O processo de nulidade matrimonial tramita no Tribunal Eclesiástico.
+            Os ex-cônjuges devem acionar o Tribunal para dar início a este
+            procedimento, mas não é necessário que haja consenso dos ex-cônjuges
+            para que a ação de nulidade matrimonial seja proposta, ao contrário,
+            se uma das partes quiser que o Tribunal Eclesiástico verifique a
+            validade / nulidade de seu casamento, pode buscar o Tribunal e dar
+            início ao processo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center gap-2">
+      <h2 class="text-2xl font-bold text-slate-900">
+        O processo de nulidade está de acordo com a doutrina Católica?
+      </h2>
+      <p class="md:w-4/6 text-justify border-2 border-orange-500 p-4 rounded-lg text-slate-700">
+        O Tribunal Eclesiástico e o processo de nulidade de matrimônio estão em
+        <strong>
+          plena comunhão com a Doutrina da Igreja Católica Apostólica Romana
+        </strong>
+        e seguem os fundamentos da Teologia do Sacramento do Matrimônio e as regras
+        do Código de Direito Canônico: Um casamento religioso só é declarado nulo
+        depois de um sério e rigoroso procedimento de investigação e estudo,
+        portanto, não se trata de um <em>"jeitinho"</em> e muito menos da aceitação do
+        divórcio, mas de um procedimento oferecido pela própria Igreja às pessoas
+        que vivem a dor de um casamento que não deu certo.
+      </p>
+    </div>
+
+    <div class="flex justify-center">
+      <WhatsappButton />
+    </div>
+  </div>
+
+  <Footer />
+</LandingPageLayout>
