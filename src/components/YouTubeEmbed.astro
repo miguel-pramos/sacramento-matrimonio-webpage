@@ -1,0 +1,20 @@
+---
+export interface Props {
+  videoId: string;
+  title?: string;
+}
+
+const { videoId, title = 'YouTube video player' } = Astro.props;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?controls=0`;
+---
+
+<div class="relative w-full max-w-3xl mx-auto my-6">
+  <iframe
+    class="aspect-video w-full shadow-xl rounded-lg"
+    src={embedUrl}
+    title={title}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    loading="lazy"
+  ></iframe>
+</div>

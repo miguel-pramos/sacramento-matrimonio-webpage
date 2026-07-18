@@ -1,0 +1,102 @@
+---
+import testimonials from '../data/testimonials.json';
+---
+
+<div class="w-full max-w-2xl mx-auto relative" id="testimonial-carousel">
+  <div class="overflow-hidden rounded-xl" id="carousel-viewport">
+    <div class="flex" id="carousel-container">
+      {testimonials.map(({ name, image, location, text }, i) => (
+        <div class="flex-[0_0_100%] min-w-0 px-4" data-slide={i}>
+          <div class="bg-white rounded-xl shadow-md p-6 text-justify border border-slate-100">
+            <p class="text-lg italic text-slate-700 mb-4">"{text}"</p>
+            <div class="flex items-center gap-3">
+              {image && (
+                <img
+                  class="rounded-full w-12 h-12 object-cover"
+                  src={image}
+                  alt={`Foto de ${name}`}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                />
+              )}
+              <div>
+                <p class="font-bold text-slate-900">{name}</p>
+                <p class="text-sm text-gray-500 flex items-center gap-1">
+                  {location}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-gray-400">
+                    <path d="M12 0c-4.198 0-8 3.403-8 7.602 0 4.198 3.469 9.21 8 16.398 4.531-7.188 8-12.2 8-16.398 0-4.199-3.801-7.602-8-7.602zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z"/>
+                  </svg>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Navigation buttons -->
+  <button
+    id="carousel-prev"
+    class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-10 h-10 rounded-full bg-white shadow-lg border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors"
+    aria-label="Depoimento anterior"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </button>
+  <button
+    id="carousel-next"
+    class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 rounded-full bg-white shadow-lg border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors"
+    aria-label="Próximo depoimento"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="flex justify-center gap-2 mt-4" id="carousel-dots"></div>
+</div>
+
+<script>
+  import EmblaCarousel from 'embla-carousel';
+  import Autoplay from 'embla-carousel-autoplay';
+
+  const viewport = document.getElementById('carousel-viewport');
+  if (viewport) {
+    const embla = EmblaCarousel(viewport, { loop: true }, [
+      Autoplay({ delay: 5000, stopOnInteraction: true }),
+    ]);
+
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const dotsContainer = document.getElementById('carousel-dots');
+
+    prevBtn?.addEventListener('click', () => embla.scrollPrev());
+    nextBtn?.addEventListener('click', () => embla.scrollNext());
+
+    // Create dots
+    const slides = embla.slideNodes();
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'w-2 h-2 rounded-full bg-slate-300 transition-colors';
+      dot.setAttribute('aria-label', `Ir para depoimento ${i + 1}`);
+      dot.addEventListener('click', () => embla.scrollTo(i));
+      dotsContainer?.appendChild(dot);
+    });
+
+    const updateDots = () => {
+      const selected = embla.selectedScrollSnap();
+      dotsContainer?.querySelectorAll('button').forEach((dot, i) => {
+        dot.className = i === selected
+          ? 'w-2.5 h-2.5 rounded-full bg-orange-500 transition-colors'
+          : 'w-2 h-2 rounded-full bg-slate-300 transition-colors';
+      });
+    };
+
+    embla.on('select', updateDots);
+    updateDots();
+  }
+</script>
