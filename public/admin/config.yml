@@ -2,6 +2,7 @@ backend:
   name: github
   repo: miguel-pramos/sacramento-matrimonio-webpage
   branch: master
+  base_url: https://sveltia-cms-auth.miguelpramos.workers.dev
 
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
