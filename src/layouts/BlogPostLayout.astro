@@ -15,9 +15,24 @@ const formattedDate = new Date(pubDate).toLocaleDateString('pt-BR', {
   month: 'long',
   day: 'numeric',
 });
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Início", "item": new URL('/', Astro.site).href },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": new URL('/blog', Astro.site).href },
+    { "@type": "ListItem", "position": 3, "name": title, "item": Astro.url.href },
+  ],
+};
 ---
 
-<BaseLayout title={`${title} | José Luciano Gabriel`} description={description} ogImage={image}>
+<BaseLayout
+  title={`${title} | José Luciano Gabriel`}
+  description={description}
+  ogImage={image}
+  ogType="article"
+>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
@@ -35,6 +50,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('pt-BR', {
       "url": "https://jlgabriel.com.br",
     },
   })} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <Header showNav={true} />
 

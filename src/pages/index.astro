@@ -5,13 +5,50 @@ import Footer from '../components/Footer.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import WhatsappButton from '../components/WhatsappButton.astro';
 import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é a nulidade matrimonial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O processo de declaração de nulidade matrimonial é uma resposta pastoral da Igreja a quem traz a marca do casamento fracassado na história de sua vida. É uma mão maternal, amorosa e acolhedora estendida na direção das pessoas que sonham com a chance de voltar a viver de forma regular e de participar sem reservas da Santa Igreja.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona o processo de nulidade matrimonial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O processo de nulidade matrimonial tramita no Tribunal Eclesiástico. Os ex-cônjuges devem acionar o Tribunal para dar início a este procedimento, mas não é necessário que haja consenso dos ex-cônjuges para que a ação de nulidade matrimonial seja proposta; se uma das partes quiser que o Tribunal Eclesiástico verifique a validade/nulidade de seu casamento, pode buscar o Tribunal e dar início ao processo.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "O processo de nulidade está de acordo com a doutrina Católica?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O Tribunal Eclesiástico e o processo de nulidade de matrimônio estão em plena comunhão com a Doutrina da Igreja Católica Apostólica Romana e seguem os fundamentos da Teologia do Sacramento do Matrimônio e as regras do Código de Direito Canônico. Um casamento religioso só é declarado nulo depois de um sério e rigoroso procedimento de investigação e estudo; não se trata de um \"jeitinho\" nem da aceitação do divórcio, mas de um procedimento oferecido pela própria Igreja às pessoas que vivem a dor de um casamento que não deu certo.",
+      },
+    },
+  ],
+};
 ---
 
 <LandingPageLayout
   title="Advocacia Especializada em Anulação de Casamento"
   description="Seu caminho para liberdade e comunhão com a Igreja. Saiba mais sobre o processo de declaração de nulidade matrimonial!"
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+
   <Header showNav={false} />
+
+  <h1 class="text-3xl md:text-4xl font-bold text-center text-slate-800 px-6 pt-8">
+    Declaração de Nulidade Matrimonial
+  </h1>
 
   <!-- Video Section -->
   <div class="flex px-10 justify-center py-8">

@@ -36,6 +36,7 @@ jobs:
           GA_ID: ${{ secrets.GA_ID }}
           GTM_ID: ${{ secrets.GTM_ID }}
           FACEBOOK_PIXEL_ID: ${{ secrets.FACEBOOK_PIXEL_ID }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
