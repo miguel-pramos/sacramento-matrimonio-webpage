@@ -25,12 +25,13 @@ const posts = (await getCollection('blog')).sort(
       </div>
     ) : (
       <div class="grid gap-6">
-        {posts.map((post) => {
+        {posts.map((post, index) => {
           const formattedDate = new Date(post.data.pubDate).toLocaleDateString('pt-BR', {
             year: 'numeric',
             month: 'long',
             day: 'numeric',
           });
+          const isLCP = index === 0;
           return (
             <a
               href={`/blog/${post.slug}`}
@@ -38,12 +39,18 @@ const posts = (await getCollection('blog')).sort(
             >
               <div class="flex flex-col md:flex-row gap-4">
                 {post.data.image && (
-                  <img
-                    src={post.data.image}
-                    alt={post.data.title}
-                    class="w-full md:w-48 h-32 object-cover rounded-lg"
-                    loading="lazy"
-                  />
+                  <picture>
+                    <source srcset={post.data.image.replace(/\.jpe?g$/, '.webp')} type="image/webp" />
+                    <img
+                      src={post.data.image}
+                      alt={post.data.title}
+                      class="w-full md:w-48 h-32 object-cover rounded-lg"
+                      width="192"
+                      height="128"
+                      loading={isLCP ? 'eager' : 'lazy'}
+                      fetchpriority={isLCP ? 'high' : 'auto'}
+                    />
+                  </picture>
                 )}
                 <div>
                   <h2 class="text-xl font-bold text-slate-900 group-hover:text-orange-600 transition-colors">
@@ -68,7 +75,7 @@ const posts = (await getCollection('blog')).sort(
       </p>
       <a
         href="/"
-        class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+        class="inline-block bg-orange-700 hover:bg-orange-800 text-white font-medium px-6 py-3 rounded-lg transition-colors"
       >
         Saiba mais sobre a Declaração de Nulidade Matrimonial
       </a>

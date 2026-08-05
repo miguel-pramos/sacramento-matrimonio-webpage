@@ -74,12 +74,18 @@ const breadcrumbSchema = {
       </header>
 
       {image && (
-        <img
-          src={image}
-          alt={title}
-          class="w-full rounded-xl mb-8 shadow-lg"
-          loading="lazy"
-        />
+        <picture>
+          <source srcset={image.replace(/\.jpe?g$/, '.webp')} type="image/webp" />
+          <img
+            src={image}
+            alt={title}
+            class="w-full rounded-xl mb-8 shadow-lg"
+            width="1200"
+            height="800"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
       )}
 
       <div class="prose prose-lg prose-slate max-w-none
@@ -99,7 +105,7 @@ const breadcrumbSchema = {
       </p>
       <a
         href="/"
-        class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+        class="inline-block bg-orange-700 hover:bg-orange-800 text-white font-medium px-6 py-3 rounded-lg transition-colors"
       >
         Saiba mais sobre a Declaração de Nulidade Matrimonial
       </a>
