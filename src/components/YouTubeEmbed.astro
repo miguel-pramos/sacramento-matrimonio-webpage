@@ -5,16 +5,44 @@ export interface Props {
 }
 
 const { videoId, title = 'YouTube video player' } = Astro.props;
-const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?controls=0`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?controls=0&autoplay=1`;
+const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 ---
 
-<div class="relative w-full max-w-3xl mx-auto my-6">
-  <iframe
-    class="aspect-video w-full shadow-xl rounded-lg"
-    src={embedUrl}
-    title={title}
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    loading="lazy"
-  ></iframe>
+<div
+  class="youtube-facade relative w-full max-w-3xl mx-auto my-6 aspect-video rounded-lg shadow-xl overflow-hidden cursor-pointer bg-slate-900 bg-cover bg-center"
+  style={`background-image:url(${thumbnailUrl})`}
+  data-embed-url={embedUrl}
+  data-title={title}
+  role="button"
+  tabindex="0"
+  aria-label={`Reproduzir vídeo: ${title}`}
+>
+  <span class="absolute inset-0 flex items-center justify-center">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 48" width="68" height="48">
+      <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00" opacity="0.85"/>
+      <path d="M45 24 27 14v20" fill="#fff"/>
+    </svg>
+  </span>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.youtube-facade').forEach((facade) => {
+    const load = () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = facade.dataset.embedUrl ?? '';
+      iframe.title = facade.dataset.title ?? 'YouTube video player';
+      iframe.className = 'absolute inset-0 w-full h-full';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      facade.replaceWith(iframe);
+    };
+    facade.addEventListener('click', load);
+    facade.addEventListener('keydown', (e) => {
+      if (e instanceof KeyboardEvent && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        load();
+      }
+    });
+  });
+</script>
