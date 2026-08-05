@@ -81,7 +81,8 @@ import testimonials from '../data/testimonials.json';
     const slides = embla.slideNodes();
     slides.forEach((_, i) => {
       const dot = document.createElement('button');
-      dot.className = 'w-2 h-2 rounded-full bg-slate-300 transition-colors';
+      dot.className = 'flex items-center justify-center w-6 h-6';
+      dot.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-300 transition-colors"></span>';
       dot.setAttribute('aria-label', `Ir para depoimento ${i + 1}`);
       dot.addEventListener('click', () => embla.scrollTo(i));
       dotsContainer?.appendChild(dot);
@@ -90,7 +91,9 @@ import testimonials from '../data/testimonials.json';
     const updateDots = () => {
       const selected = embla.selectedScrollSnap();
       dotsContainer?.querySelectorAll('button').forEach((dot, i) => {
-        dot.className = i === selected
+        const span = dot.querySelector('span');
+        if (!span) return;
+        span.className = i === selected
           ? 'w-2.5 h-2.5 rounded-full bg-orange-500 transition-colors'
           : 'w-2 h-2 rounded-full bg-slate-300 transition-colors';
       });
