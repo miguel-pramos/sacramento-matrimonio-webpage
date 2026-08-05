@@ -46,6 +46,7 @@ const faqSchema = {
 
   <Header showNav={false} />
 
+  <main>
   <h1 class="text-3xl md:text-4xl font-bold text-center text-slate-800 px-6 pt-8">
     Declaração de Nulidade Matrimonial
   </h1>
@@ -83,13 +84,17 @@ const faqSchema = {
           </a>, além de redigir ou fazer a revisão dos libelos das pessoas que
           contratam nossos serviços de assessoria canônica.
         </p>
-        <img
-          alt="Dr. José Luciano Gabriel"
-          src="/images/jlg.jpg"
-          class="rounded-xl m-auto md:m-0 md:relative start-20 w-40 h-auto object-cover mt-4 md:mt-0"
-          width="160"
-          loading="lazy"
-        />
+        <picture>
+          <source srcset="/images/jlg.webp" type="image/webp" />
+          <img
+            alt="Dr. José Luciano Gabriel"
+            src="/images/jlg.jpg"
+            class="rounded-xl m-auto md:m-0 md:relative start-20 w-40 h-auto object-cover mt-4 md:mt-0"
+            width="160"
+            height="156"
+            loading="lazy"
+          />
+        </picture>
       </div>
     </div>
 
@@ -190,6 +195,7 @@ const faqSchema = {
       <WhatsappButton />
     </div>
   </div>
+  </main>
 
   <Footer />
 </LandingPageLayout>
